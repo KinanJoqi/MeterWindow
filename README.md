@@ -2,6 +2,17 @@
 
 Ein Stromzähler liefert unregelmäßige Leistungsmessungen. Wie viel Energie wurde innerhalb einer Stunde bezogen oder eingespeist? MeterWindow berechnet beide Richtungen getrennt. Es weist für jede ausgewiesene UTC-Stunde aus, wie viele Sekunden durch Messintervalle abgedeckt sind.
 
+## Energie und zeitabhängige Preise
+
+Das Tariflabor ordnet Bezugs- und Einspeiseenergie einzelnen Tarifperioden und UTC-Tagen zu. Preiswechsel mitten in einem Messintervall, Nulldurchgänge und negative Preise sind abbildbar. Zeit ohne Messwerte und gemessene Energie ohne Preis werden getrennt ausgewiesen.
+
+```bash
+python3 -m tariffs examples/meter.csv examples/prices.csv
+python3 -m tariffs examples/meter.csv examples/prices.csv --csv
+```
+
+Im Beispiel bleiben **30 Wh Einspeisung ohne Preis**. Weitere **3.000 Sekunden** fallen in eine Messlücke. Die Tagesgruppen lassen sich als CSV weiterverarbeiten. [Rechenmodell, Eingabeformat und Beispielauswertung](docs/tarifmodell.md)
+
 ## Beispiel ausführen
 
 Python 3.10+ genügt.
